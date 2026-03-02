@@ -1,6 +1,6 @@
 # User Base
 
-Тестовый SPA-проект с авторизацией и CRUD пользователей.
+Тестовый SPA-проект с авторизацией и CRUD для базы пользователей.
 
 ## Возможности
 
@@ -13,7 +13,7 @@
 ## Технологии
 
 - React 16.14
-- TypeScript (`strict`)
+- TypeScript
 - React Router 6
 - TanStack Query 4
 - Ant Design 5
@@ -50,7 +50,7 @@ npm run build
 
 ## Скрипты
 
-- `npm run dev` - запуск `webpack-dev-server` на порту `3000`
+- `npm run dev` - запуск `webpack-dev-server` на порте `3000`
 - `npm run build` - production-сборка в `dist`
 
 ## Переменные окружения
