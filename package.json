@@ -1,0 +1,35 @@
+{
+  "name": "user-base",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "webpack serve --config webpack/webpack.dev.js",
+    "build": "webpack --config webpack/webpack.prod.js"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^4.41.0",
+    "antd": "^5.27.6",
+    "axios": "^1.8.4",
+    "dayjs": "^1.11.13",
+    "react": "^16.14.0",
+    "react-dom": "^16.14.0",
+    "react-router-dom": "^6.22.3",
+    "styled-components": "^5.3.11"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/react": "^16.14.56",
+    "@types/react-dom": "^16.9.25",
+    "@types/styled-components": "^5.1.35",
+    "css-loader": "^7.1.2",
+    "dotenv": "^16.4.7",
+    "html-webpack-plugin": "^5.6.3",
+    "style-loader": "^4.0.0",
+    "ts-loader": "^9.5.2",
+    "typescript": "^5.8.2",
+    "webpack": "^5.98.0",
+    "webpack-cli": "^6.0.1",
+    "webpack-dev-server": "^5.2.0",
+    "webpack-merge": "^6.0.1"
+  }
+}
