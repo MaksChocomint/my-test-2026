@@ -1,9 +1,9 @@
-import React, { useCallback } from 'react';
-import { Button, Form, Input } from 'antd';
-import { useNavigate } from 'react-router-dom';
-import styled from 'styled-components';
-import { authStorage } from '@/shared/lib';
-import { APP_ROUTES } from '@/shared/routes';
+import React, { useCallback } from "react";
+import { Button, Form, Input } from "antd";
+import { useNavigate } from "react-router-dom";
+import styled from "styled-components";
+import { authStorage } from "@/shared/lib";
+import { APP_ROUTES } from "@/shared/routes";
 
 type LoginFormValues = {
   login: string;
@@ -72,39 +72,43 @@ export const LoginForm: React.FC = () => {
 
   const handleSubmit = useCallback(
     (_values: LoginFormValues) => {
-      authStorage.setToken('ok');
+      authStorage.setToken("ok");
       navigate(APP_ROUTES.users, { replace: true });
     },
-    [navigate]
+    [navigate],
   );
 
   return (
     <PageContainer>
       <FormWrapper>
-        <Title>{'\u0410\u0432\u0442\u043e\u0440\u0438\u0437\u0430\u0446\u0438\u044f'}</Title>
+        <Title>Авторизация</Title>
         <FormBlock>
-          <Form<LoginFormValues> layout="vertical" onFinish={handleSubmit} requiredMark={false}>
+          <Form<LoginFormValues>
+            layout="vertical"
+            onFinish={handleSubmit}
+            requiredMark={false}
+          >
             <Form.Item
               name="login"
-              rules={[{ required: true, message: '\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u043b\u043e\u0433\u0438\u043d' }]}
+              rules={[{ required: true, message: "Введите логин" }]}
               validateTrigger="onSubmit"
             >
-              <Input placeholder={'\u041b\u043e\u0433\u0438\u043d'} autoComplete="username" />
+              <Input placeholder="Логин" autoComplete="username" />
             </Form.Item>
             <Form.Item
               name="password"
-              rules={[{ required: true, message: '\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u043f\u0430\u0440\u043e\u043b\u044c' }]}
+              rules={[{ required: true, message: "Введите пароль" }]}
               validateTrigger="onSubmit"
             >
               <Input.Password
-                placeholder={'\u041f\u0430\u0440\u043e\u043b\u044c'}
+                placeholder="Пароль"
                 autoComplete="current-password"
               />
             </Form.Item>
 
             <Actions>
               <Button type="primary" htmlType="submit">
-                {'\u0412\u043e\u0439\u0442\u0438'}
+                Войти
               </Button>
             </Actions>
           </Form>

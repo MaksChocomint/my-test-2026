@@ -1,1 +1,1 @@
-export { EditUserModal } from './ui/EditUserModal';
+export { EditUserModal } from "./ui/EditUserModal";

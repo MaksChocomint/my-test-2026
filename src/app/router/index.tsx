@@ -1,10 +1,10 @@
-﻿import React from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { LoginPage } from '@/pages/login';
-import { UsersPage } from '@/pages/users';
-import { NotFoundPage } from '@/pages/not-found';
-import { ProtectedRoute } from './ProtectedRoute';
-import { APP_ROUTES } from '@/shared/routes';
+﻿import React from "react";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { LoginPage } from "@/pages/login";
+import { UsersPage } from "@/pages/users";
+import { NotFoundPage } from "@/pages/not-found";
+import { ProtectedRoute } from "./ProtectedRoute";
+import { APP_ROUTES } from "@/shared/routes";
 
 export const AppRouter: React.FC = () => {
   return (

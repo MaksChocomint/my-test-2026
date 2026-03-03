@@ -1,23 +1,23 @@
-import { apiClient } from '@/shared/api';
-import { User, UserDto, UserFormValues } from '../model/types';
+import { apiClient } from "@/shared/api";
+import { User, UserDto, UserFormValues } from "../model/types";
 
 const normalizeUser = (dto: UserDto): User => {
   return {
     id: String(dto.id),
     name: dto.name,
     avatar: dto.avatar,
-    createdAt: dto.createdAt
+    createdAt: dto.createdAt,
   };
 };
 
 export const userApi = {
   async getUsers(): Promise<User[]> {
-    const response = await apiClient.get<UserDto[]>('/users');
+    const response = await apiClient.get<UserDto[]>("/users");
     return response.data.map(normalizeUser);
   },
 
   async createUser(payload: UserFormValues): Promise<User> {
-    const response = await apiClient.post<UserDto>('/users', payload);
+    const response = await apiClient.post<UserDto>("/users", payload);
     return normalizeUser(response.data);
   },
 
@@ -28,5 +28,5 @@ export const userApi = {
 
   async deleteUser(id: string): Promise<void> {
     await apiClient.delete(`/users/${id}`);
-  }
+  },
 };

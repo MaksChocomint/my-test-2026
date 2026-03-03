@@ -1,7 +1,7 @@
-﻿import React from 'react';
-import { Alert, Button, Spin } from 'antd';
-import styled from 'styled-components';
-import { UserRow } from '@/entities/user';
+﻿import React from "react";
+import { Alert, Button, Spin } from "antd";
+import styled from "styled-components";
+import { UserRow } from "@/entities/user";
 
 export type UserRowViewModel = {
   id: string;
@@ -55,11 +55,13 @@ export const UsersListWidget: React.FC<UsersListWidgetProps> = ({
   isLoading,
   errorMessage,
   onOpenEdit,
-  onOpenCreate
+  onOpenCreate,
 }) => {
   return (
     <Section>
-      {errorMessage ? <Alert type="error" message={errorMessage} showIcon /> : null}
+      {errorMessage ? (
+        <Alert type="error" message={errorMessage} showIcon />
+      ) : null}
 
       {isLoading ? (
         <LoadingWrap>

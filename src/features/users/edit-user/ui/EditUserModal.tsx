@@ -1,9 +1,14 @@
-import React, { useCallback, useEffect } from 'react';
-import { Button, Form, Input, Modal, Spin, message } from 'antd';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import styled from 'styled-components';
-import { userApi, User, UserFormValues, USERS_QUERY_KEY } from '@/entities/user';
-import { getErrorMessage } from '@/shared/lib';
+import React, { useCallback, useEffect } from "react";
+import { Button, Form, Input, Modal, Spin, message } from "antd";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import styled from "styled-components";
+import {
+  userApi,
+  User,
+  UserFormValues,
+  USERS_QUERY_KEY,
+} from "@/entities/user";
+import { getErrorMessage } from "@/shared/lib";
 
 type EditFormValues = UserFormValues & {
   id: string;
@@ -43,37 +48,48 @@ const RightActions = styled.div`
   gap: 8px;
 `;
 
-const footerButtonStyle = { height: 32, minWidth: 86, fontSize: 14, paddingInline: 16 };
+const footerButtonStyle = {
+  height: 32,
+  minWidth: 86,
+  fontSize: 14,
+  paddingInline: 16,
+};
 
-export const EditUserModal: React.FC<EditUserModalProps> = ({ open, user, onClose }) => {
+export const EditUserModal: React.FC<EditUserModalProps> = ({
+  open,
+  user,
+  onClose,
+}) => {
   const [form] = Form.useForm<EditFormValues>();
   const queryClient = useQueryClient();
 
   const updateUserMutation = useMutation({
-    mutationFn: ({ id, values }: { id: string; values: UserFormValues }) => userApi.updateUser(id, values),
+    mutationFn: ({ id, values }: { id: string; values: UserFormValues }) =>
+      userApi.updateUser(id, values),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: USERS_QUERY_KEY });
-      message.success('\u041f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044c \u043e\u0431\u043d\u043e\u0432\u043b\u0435\u043d');
+      message.success("Пользователь обновлен");
       onClose();
     },
     onError: (error: unknown) => {
       message.error(getErrorMessage(error));
-    }
+    },
   });
 
   const deleteUserMutation = useMutation({
     mutationFn: (id: string) => userApi.deleteUser(id),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: USERS_QUERY_KEY });
-      message.success('\u041f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044c \u0443\u0434\u0430\u043b\u0435\u043d');
+      message.success("Пользователь удален");
       onClose();
     },
     onError: (error: unknown) => {
       message.error(getErrorMessage(error));
-    }
+    },
   });
 
-  const isPending = updateUserMutation.isPending || deleteUserMutation.isPending;
+  const isPending =
+    updateUserMutation.isPending || deleteUserMutation.isPending;
 
   useEffect(() => {
     if (!user) {
@@ -84,7 +100,7 @@ export const EditUserModal: React.FC<EditUserModalProps> = ({ open, user, onClos
     form.setFieldsValue({
       id: user.id,
       name: user.name,
-      avatar: user.avatar
+      avatar: user.avatar,
     });
   }, [form, user]);
 
@@ -106,11 +122,11 @@ export const EditUserModal: React.FC<EditUserModalProps> = ({ open, user, onClos
         id: user.id,
         values: {
           name: values.name,
-          avatar: values.avatar
-        }
+          avatar: values.avatar,
+        },
       });
     },
-    [updateUserMutation, user]
+    [updateUserMutation, user],
   );
 
   const handleDelete = useCallback(() => {
@@ -120,23 +136,23 @@ export const EditUserModal: React.FC<EditUserModalProps> = ({ open, user, onClos
 
     Modal.confirm({
       icon: null,
-      title: '\u0423\u0434\u0430\u043b\u0438\u0442\u044c \u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044f?',
-      content: '\u0414\u0435\u0439\u0441\u0442\u0432\u0438\u0435 \u043d\u0435\u043b\u044c\u0437\u044f \u043e\u0442\u043c\u0435\u043d\u0438\u0442\u044c.',
+      title: "Удалить пользователя?",
+      content: "Действие нельзя отменить.",
       centered: true,
-      okText: '\u0423\u0434\u0430\u043b\u0438\u0442\u044c',
-      cancelText: '\u041e\u0442\u043c\u0435\u043d\u0430',
-      okButtonProps: { type: 'primary' },
-      cancelButtonProps: { type: 'primary' },
+      okText: "Удалить",
+      cancelText: "Отмена",
+      okButtonProps: { type: "primary" },
+      cancelButtonProps: { type: "primary" },
       onOk: async () => {
         await deleteUserMutation.mutateAsync(user.id);
-      }
+      },
     });
   }, [deleteUserMutation, user]);
 
   return (
     <Modal
       centered
-      title={'\u0420\u0435\u0434\u0430\u043a\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435 \u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044f'}
+      title="Редактирование пользователя"
       open={open}
       onCancel={handleCancel}
       footer={null}
@@ -157,23 +173,22 @@ export const EditUserModal: React.FC<EditUserModalProps> = ({ open, user, onClos
             </Form.Item>
 
             <Form.Item
-              label={'\u0418\u043c\u044f'}
+              label="Имя"
               name="name"
-              rules={[{ required: true, message: '\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0438\u043c\u044f' }]}
+              rules={[{ required: true, message: "Введите имя" }]}
               validateTrigger="onSubmit"
             >
               <Input />
             </Form.Item>
 
             <Form.Item
-              label={'\u0421\u0441\u044b\u043b\u043a\u0430 \u043d\u0430 \u0430\u0432\u0430\u0442\u0430\u0440\u043a\u0443'}
+              label="Ссылка на аватарку"
               name="avatar"
               rules={[
                 {
                   required: true,
-                  message:
-                    '\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0441\u0441\u044b\u043b\u043a\u0443 \u043d\u0430 \u0430\u0432\u0430\u0442\u0430\u0440\u043a\u0443'
-                }
+                  message: "Введите ссылку на аватарку",
+                },
               ]}
               validateTrigger="onSubmit"
             >
@@ -187,7 +202,7 @@ export const EditUserModal: React.FC<EditUserModalProps> = ({ open, user, onClos
                 disabled={isPending || !user}
                 style={footerButtonStyle}
               >
-                {'\u0423\u0434\u0430\u043b\u0438\u0442\u044c'}
+                Удалить
               </Button>
 
               <RightActions>
@@ -198,10 +213,15 @@ export const EditUserModal: React.FC<EditUserModalProps> = ({ open, user, onClos
                   disabled={!user || deleteUserMutation.isPending}
                   style={footerButtonStyle}
                 >
-                  {'\u0421\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u044c'}
+                  Сохранить
                 </Button>
-                <Button type="primary" onClick={handleCancel} disabled={isPending} style={footerButtonStyle}>
-                  {'\u041e\u0442\u043c\u0435\u043d\u0430'}
+                <Button
+                  type="primary"
+                  onClick={handleCancel}
+                  disabled={isPending}
+                  style={footerButtonStyle}
+                >
+                  Отмена
                 </Button>
               </RightActions>
             </Footer>

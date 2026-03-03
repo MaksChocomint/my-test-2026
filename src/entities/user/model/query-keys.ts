@@ -1,1 +1,1 @@
-﻿export const USERS_QUERY_KEY = ['users'] as const;
+﻿export const USERS_QUERY_KEY = ["users"] as const;

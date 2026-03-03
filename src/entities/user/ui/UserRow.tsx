@@ -1,7 +1,7 @@
-﻿import React, { memo, useCallback } from 'react';
-import { Avatar } from 'antd';
-import styled from 'styled-components';
-import { UI_COLORS } from '@/shared/styles';
+﻿import React, { memo, useCallback } from "react";
+import { Avatar } from "antd";
+import styled from "styled-components";
+import { UI_COLORS } from "@/shared/styles";
 
 type UserRowProps = {
   id: string;
@@ -62,7 +62,13 @@ const UserInfo = styled.div`
   min-width: 0;
 `;
 
-const UserRowComponent: React.FC<UserRowProps> = ({ id, name, avatar, createdAtLabel, onOpenEdit }) => {
+const UserRowComponent: React.FC<UserRowProps> = ({
+  id,
+  name,
+  avatar,
+  createdAtLabel,
+  onOpenEdit,
+}) => {
   const handleOpen = useCallback(() => {
     onOpenEdit(id);
   }, [id, onOpenEdit]);
@@ -73,7 +79,7 @@ const UserRowComponent: React.FC<UserRowProps> = ({ id, name, avatar, createdAtL
         <Avatar size={32} src={avatar} />
       </AvatarHolder>
       <UserInfo>
-        <UserName>{name || '${name}'}</UserName>
+        <UserName>{name || "${name}"}</UserName>
         <MetaText>Зарегистрирован {createdAtLabel}</MetaText>
       </UserInfo>
     </RowButton>

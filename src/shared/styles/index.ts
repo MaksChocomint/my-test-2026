@@ -1,1 +1,1 @@
-export { UI_COLORS } from './tokens';
+export { UI_COLORS } from "./tokens";

@@ -1,12 +1,12 @@
-import React, { useCallback, useMemo, useState } from 'react';
-import dayjs from 'dayjs';
-import styled from 'styled-components';
-import { User, useUsersQuery } from '@/entities/user';
-import { UsersListWidget, UserRowViewModel } from '@/widgets/users-list';
-import { CreateUserModal } from '@/features/users/create-user';
-import { EditUserModal } from '@/features/users/edit-user';
-import { LogoutButton } from '@/features/auth/logout';
-import { getErrorMessage } from '@/shared/lib';
+import React, { useCallback, useMemo, useState } from "react";
+import dayjs from "dayjs";
+import styled from "styled-components";
+import { User, useUsersQuery } from "@/entities/user";
+import { UsersListWidget, UserRowViewModel } from "@/widgets/users-list";
+import { CreateUserModal } from "@/features/users/create-user";
+import { EditUserModal } from "@/features/users/edit-user";
+import { LogoutButton } from "@/features/auth/logout";
+import { getErrorMessage } from "@/shared/lib";
 
 const PageContainer = styled.main`
   width: 100%;
@@ -41,7 +41,7 @@ export const UsersPage: React.FC = () => {
       id: user.id,
       name: user.name,
       avatar: user.avatar,
-      createdAtLabel: dayjs(user.createdAt).format('DD.MM.YYYY HH:mm')
+      createdAtLabel: dayjs(user.createdAt).format("DD.MM.YYYY HH:mm"),
     }));
   }, [users]);
 
@@ -87,7 +87,11 @@ export const UsersPage: React.FC = () => {
 
       <CreateUserModal open={isCreateOpen} onClose={closeCreateModal} />
 
-      <EditUserModal open={Boolean(selectedUser)} user={selectedUser} onClose={closeEditModal} />
+      <EditUserModal
+        open={Boolean(selectedUser)}
+        user={selectedUser}
+        onClose={closeEditModal}
+      />
     </PageContainer>
   );
 };

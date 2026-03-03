@@ -1,8 +1,8 @@
-﻿import React from 'react';
-import { Button } from 'antd';
-import { useNavigate } from 'react-router-dom';
-import styled from 'styled-components';
-import { APP_ROUTES } from '@/shared/routes';
+﻿import React from "react";
+import { Button } from "antd";
+import { useNavigate } from "react-router-dom";
+import styled from "styled-components";
+import { APP_ROUTES } from "@/shared/routes";
 
 const Container = styled.main`
   min-height: 100vh;

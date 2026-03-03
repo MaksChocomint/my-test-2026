@@ -1,1 +1,1 @@
-export { MOCKAPI_BASE_URL } from './env';
+export { MOCKAPI_BASE_URL } from "./env";

@@ -1,4 +1,4 @@
-﻿const TOKEN_KEY = 'token';
+﻿const TOKEN_KEY = "token";
 
 export const authStorage = {
   getToken(): string | null {
@@ -9,5 +9,5 @@ export const authStorage = {
   },
   clearToken(): void {
     localStorage.removeItem(TOKEN_KEY);
-  }
+  },
 };

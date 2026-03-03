@@ -1,9 +1,9 @@
-import React, { useCallback } from 'react';
-import { Button, Form, Input, Modal, Spin, message } from 'antd';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import styled from 'styled-components';
-import { userApi, UserFormValues, USERS_QUERY_KEY } from '@/entities/user';
-import { getErrorMessage } from '@/shared/lib';
+import React, { useCallback } from "react";
+import { Button, Form, Input, Modal, Spin, message } from "antd";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import styled from "styled-components";
+import { userApi, UserFormValues, USERS_QUERY_KEY } from "@/entities/user";
+import { getErrorMessage } from "@/shared/lib";
 
 type CreateUserModalProps = {
   open: boolean;
@@ -40,7 +40,10 @@ const FooterActions = styled.div`
   }
 `;
 
-export const CreateUserModal: React.FC<CreateUserModalProps> = ({ open, onClose }) => {
+export const CreateUserModal: React.FC<CreateUserModalProps> = ({
+  open,
+  onClose,
+}) => {
   const [form] = Form.useForm<UserFormValues>();
   const queryClient = useQueryClient();
 
@@ -48,13 +51,13 @@ export const CreateUserModal: React.FC<CreateUserModalProps> = ({ open, onClose 
     mutationFn: userApi.createUser,
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: USERS_QUERY_KEY });
-      message.success('\u041f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044c \u0441\u043e\u0437\u0434\u0430\u043d');
+      message.success("Пользователь создан");
       form.resetFields();
       onClose();
     },
     onError: (error: unknown) => {
       message.error(getErrorMessage(error));
-    }
+    },
   });
 
   const isPending = createUserMutation.isPending;
@@ -72,13 +75,13 @@ export const CreateUserModal: React.FC<CreateUserModalProps> = ({ open, onClose 
     async (values: UserFormValues) => {
       await createUserMutation.mutateAsync(values);
     },
-    [createUserMutation]
+    [createUserMutation],
   );
 
   return (
     <Modal
       centered
-      title={'\u0421\u043e\u0437\u0434\u0430\u043d\u0438\u0435 \u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044f'}
+      title="Создание пользователя"
       open={open}
       onCancel={handleCancel}
       footer={null}
@@ -95,23 +98,22 @@ export const CreateUserModal: React.FC<CreateUserModalProps> = ({ open, onClose 
             disabled={isPending}
           >
             <Form.Item
-              label={'\u0418\u043c\u044f'}
+              label="Имя"
               name="name"
-              rules={[{ required: true, message: '\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0438\u043c\u044f' }]}
+              rules={[{ required: true, message: "Введите имя" }]}
               validateTrigger="onSubmit"
             >
               <Input />
             </Form.Item>
 
             <Form.Item
-              label={'\u0421\u0441\u044b\u043b\u043a\u0430 \u043d\u0430 \u0430\u0432\u0430\u0442\u0430\u0440\u043a\u0443'}
+              label="Ссылка на аватарку"
               name="avatar"
               rules={[
                 {
                   required: true,
-                  message:
-                    '\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0441\u0441\u044b\u043b\u043a\u0443 \u043d\u0430 \u0430\u0432\u0430\u0442\u0430\u0440\u043a\u0443'
-                }
+                  message: "Введите ссылку на аватарку",
+                },
               ]}
               validateTrigger="onSubmit"
             >
@@ -120,10 +122,14 @@ export const CreateUserModal: React.FC<CreateUserModalProps> = ({ open, onClose 
 
             <FooterActions>
               <Button type="primary" htmlType="submit" loading={isPending}>
-                {'\u0421\u043e\u0437\u0434\u0430\u0442\u044c'}
+                Создать
               </Button>
-              <Button type="primary" onClick={handleCancel} disabled={isPending}>
-                {'\u041e\u0442\u043c\u0435\u043d\u0430'}
+              <Button
+                type="primary"
+                onClick={handleCancel}
+                disabled={isPending}
+              >
+                Отмена
               </Button>
             </FooterActions>
           </Form>

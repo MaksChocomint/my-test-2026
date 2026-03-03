@@ -1,9 +1,9 @@
-﻿import axios, { AxiosError } from 'axios';
-import { MOCKAPI_BASE_URL } from '@/shared/config';
+﻿import axios, { AxiosError } from "axios";
+import { MOCKAPI_BASE_URL } from "@/shared/config";
 
 const apiClient = axios.create({
   baseURL: MOCKAPI_BASE_URL,
-  timeout: 10000
+  timeout: 10000,
 });
 
 apiClient.interceptors.response.use(
@@ -19,8 +19,8 @@ apiClient.interceptors.response.use(
       return Promise.reject(new Error(error.message));
     }
 
-    return Promise.reject(new Error('Ошибка запроса'));
-  }
+    return Promise.reject(new Error("Ошибка запроса"));
+  },
 );
 
 export { apiClient };
