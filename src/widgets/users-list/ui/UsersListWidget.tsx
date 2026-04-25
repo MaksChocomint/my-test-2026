@@ -1,7 +1,8 @@
 ﻿import React from "react";
-import { Alert, Button, Spin } from "antd";
+import { Alert, Spin } from "antd";
 import styled from "styled-components";
 import { UserRow } from "@/entities/user";
+import { PrimaryButton } from "@/shared/ui";
 
 export type UserRowViewModel = {
   id: string;
@@ -36,12 +37,6 @@ const LoadingWrap = styled.div`
 
 const CreateButtonWrap = styled.div`
   margin-top: 24px;
-
-  .ant-btn {
-    height: 32px;
-    font-size: 14px;
-    padding: 0 16px;
-  }
 `;
 
 const EmptyText = styled.div`
@@ -85,9 +80,9 @@ export const UsersListWidget: React.FC<UsersListWidgetProps> = ({
       )}
 
       <CreateButtonWrap>
-        <Button type="primary" onClick={onOpenCreate} disabled={isLoading}>
+        <PrimaryButton type="primary" onClick={onOpenCreate} disabled={isLoading}>
           Создать пользователя
-        </Button>
+        </PrimaryButton>
       </CreateButtonWrap>
     </Section>
   );

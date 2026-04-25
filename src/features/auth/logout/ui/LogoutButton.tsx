@@ -1,5 +1,5 @@
 import React, { useCallback } from "react";
-import { Button } from "antd";
+import { PrimaryActionButton } from "@/shared/ui";
 import { useNavigate } from "react-router-dom";
 import { authStorage } from "@/shared/lib";
 import { APP_ROUTES } from "@/shared/routes";
@@ -19,8 +19,12 @@ export const LogoutButton: React.FC<LogoutButtonProps> = ({
   }, [navigate]);
 
   return (
-    <Button type="primary" onClick={handleLogout} disabled={disabled}>
+    <PrimaryActionButton
+      type="primary"
+      onClick={handleLogout}
+      disabled={disabled}
+    >
       Выход
-    </Button>
+    </PrimaryActionButton>
   );
 };

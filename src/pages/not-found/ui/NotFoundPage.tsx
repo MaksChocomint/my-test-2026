@@ -1,8 +1,8 @@
 ﻿import React from "react";
-import { Button } from "antd";
 import { useNavigate } from "react-router-dom";
 import styled from "styled-components";
 import { APP_ROUTES } from "@/shared/routes";
+import { PrimaryButton } from "@/shared/ui";
 
 const Container = styled.main`
   min-height: 100vh;
@@ -24,9 +24,9 @@ export const NotFoundPage: React.FC = () => {
   return (
     <Container>
       <Text>Страница не найдена</Text>
-      <Button type="primary" onClick={() => navigate(APP_ROUTES.users)}>
+      <PrimaryButton type="primary" onClick={() => navigate(APP_ROUTES.users)}>
         На главную
-      </Button>
+      </PrimaryButton>
     </Container>
   );
 };

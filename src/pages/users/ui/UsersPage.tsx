@@ -20,13 +20,6 @@ const Header = styled.header`
   justify-content: flex-end;
   padding: 0;
   margin-bottom: 8px;
-
-  .ant-btn {
-    height: 32px;
-    min-width: 86px;
-    padding: 0 12px;
-    font-size: 14px;
-  }
 `;
 
 export const UsersPage: React.FC = () => {

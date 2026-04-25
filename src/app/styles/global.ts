@@ -40,10 +40,21 @@ export const GlobalStyle = createGlobalStyle`
   .ant-input-affix-wrapper {
     border-radius: 4px;
     box-shadow: none;
+    height: 32px;
+    font-size: 14px;
   }
 
-  .ant-input,
-  .ant-input-affix-wrapper,
+  .ant-input-affix-wrapper {
+    display: flex;
+    align-items: center;
+    padding: 0 11px;
+  }
+
+  .ant-input-affix-wrapper > input.ant-input {
+    height: auto;
+    padding: 0;
+  }
+
   .ant-btn {
     font-size: 14px;
   }

@@ -1,14 +1,15 @@
 import React, { useCallback, useEffect } from "react";
-import { Button, Form, Input, Modal, Spin, message } from "antd";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import styled from "styled-components";
+import { Form, message } from "antd";
 import {
-  userApi,
   User,
   UserFormValues,
-  USERS_QUERY_KEY,
+  useDeleteUserMutation,
+  useUpdateUserMutation,
 } from "@/entities/user";
 import { getErrorMessage } from "@/shared/lib";
+import { FormModal } from "@/shared/ui";
+import { showDeleteUserConfirm } from "../lib/showDeleteUserConfirm";
+import { EditUserModalFields } from "./EditUserModalFields";
 
 type EditFormValues = UserFormValues & {
   id: string;
@@ -20,54 +21,15 @@ type EditUserModalProps = {
   onClose: () => void;
 };
 
-const FormBlock = styled.div`
-  .ant-form .ant-form-item {
-    margin-bottom: 12px;
-  }
-
-  .ant-form .ant-form-item-label > label {
-    font-size: 16px;
-    font-weight: 500;
-  }
-
-  .ant-form .ant-input {
-    height: 32px;
-    font-size: 14px;
-  }
-`;
-
-const Footer = styled.div`
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 12px;
-`;
-
-const RightActions = styled.div`
-  display: flex;
-  gap: 8px;
-`;
-
-const footerButtonStyle = {
-  height: 32,
-  minWidth: 86,
-  fontSize: 14,
-  paddingInline: 16,
-};
-
 export const EditUserModal: React.FC<EditUserModalProps> = ({
   open,
   user,
   onClose,
 }) => {
   const [form] = Form.useForm<EditFormValues>();
-  const queryClient = useQueryClient();
 
-  const updateUserMutation = useMutation({
-    mutationFn: ({ id, values }: { id: string; values: UserFormValues }) =>
-      userApi.updateUser(id, values),
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: USERS_QUERY_KEY });
+  const updateUserMutation = useUpdateUserMutation({
+    onSuccess: () => {
       message.success("Пользователь обновлен");
       onClose();
     },
@@ -76,10 +38,8 @@ export const EditUserModal: React.FC<EditUserModalProps> = ({
     },
   });
 
-  const deleteUserMutation = useMutation({
-    mutationFn: (id: string) => userApi.deleteUser(id),
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: USERS_QUERY_KEY });
+  const deleteUserMutation = useDeleteUserMutation({
+    onSuccess: () => {
       message.success("Пользователь удален");
       onClose();
     },
@@ -88,8 +48,7 @@ export const EditUserModal: React.FC<EditUserModalProps> = ({
     },
   });
 
-  const isPending =
-    updateUserMutation.isPending || deleteUserMutation.isPending;
+  const isPending = updateUserMutation.isPending || deleteUserMutation.isPending;
 
   useEffect(() => {
     if (!user) {
@@ -134,100 +93,31 @@ export const EditUserModal: React.FC<EditUserModalProps> = ({
       return;
     }
 
-    Modal.confirm({
-      icon: null,
-      title: "Удалить пользователя?",
-      content: "Действие нельзя отменить.",
-      centered: true,
-      okText: "Удалить",
-      cancelText: "Отмена",
-      okButtonProps: { type: "primary" },
-      cancelButtonProps: { type: "primary" },
-      onOk: async () => {
+    showDeleteUserConfirm({
+      onConfirm: async () => {
         await deleteUserMutation.mutateAsync(user.id);
       },
     });
   }, [deleteUserMutation, user]);
 
   return (
-    <Modal
-      centered
+    <FormModal<EditFormValues>
       title="Редактирование пользователя"
       open={open}
+      isPending={isPending}
+      form={form}
       onCancel={handleCancel}
-      footer={null}
-      destroyOnClose
-      maskClosable={!isPending}
+      onFinish={handleSubmit}
+      itemSpacing={12}
     >
-      <Spin spinning={isPending}>
-        <FormBlock>
-          <Form<EditFormValues>
-            form={form}
-            layout="vertical"
-            requiredMark={false}
-            onFinish={handleSubmit}
-            disabled={isPending}
-          >
-            <Form.Item label="id" name="id">
-              <Input disabled />
-            </Form.Item>
-
-            <Form.Item
-              label="Имя"
-              name="name"
-              rules={[{ required: true, message: "Введите имя" }]}
-              validateTrigger="onSubmit"
-            >
-              <Input />
-            </Form.Item>
-
-            <Form.Item
-              label="Ссылка на аватарку"
-              name="avatar"
-              rules={[
-                {
-                  required: true,
-                  message: "Введите ссылку на аватарку",
-                },
-              ]}
-              validateTrigger="onSubmit"
-            >
-              <Input />
-            </Form.Item>
-
-            <Footer>
-              <Button
-                type="primary"
-                onClick={handleDelete}
-                disabled={isPending || !user}
-                style={footerButtonStyle}
-              >
-                Удалить
-              </Button>
-
-              <RightActions>
-                <Button
-                  type="primary"
-                  htmlType="submit"
-                  loading={updateUserMutation.isPending}
-                  disabled={!user || deleteUserMutation.isPending}
-                  style={footerButtonStyle}
-                >
-                  Сохранить
-                </Button>
-                <Button
-                  type="primary"
-                  onClick={handleCancel}
-                  disabled={isPending}
-                  style={footerButtonStyle}
-                >
-                  Отмена
-                </Button>
-              </RightActions>
-            </Footer>
-          </Form>
-        </FormBlock>
-      </Spin>
-    </Modal>
+      <EditUserModalFields
+        isPending={isPending}
+        hasUser={Boolean(user)}
+        isUpdatePending={updateUserMutation.isPending}
+        isDeletePending={deleteUserMutation.isPending}
+        onDelete={handleDelete}
+        onCancel={handleCancel}
+      />
+    </FormModal>
   );
 };

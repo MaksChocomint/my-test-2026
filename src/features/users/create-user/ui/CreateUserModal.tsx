@@ -1,43 +1,24 @@
 import React, { useCallback } from "react";
-import { Button, Form, Input, Modal, Spin, message } from "antd";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Form, message } from "antd";
 import styled from "styled-components";
-import { userApi, UserFormValues, USERS_QUERY_KEY } from "@/entities/user";
+import {
+  UserFormFields,
+  UserFormValues,
+  useCreateUserMutation,
+} from "@/entities/user";
 import { getErrorMessage } from "@/shared/lib";
+import { FormModal, PrimaryActionButton } from "@/shared/ui";
 
 type CreateUserModalProps = {
   open: boolean;
   onClose: () => void;
 };
 
-const FormBlock = styled.div`
-  .ant-form .ant-form-item {
-    margin-bottom: 16px;
-  }
-
-  .ant-form .ant-form-item-label > label {
-    font-size: 16px;
-    font-weight: 500;
-  }
-
-  .ant-form .ant-input {
-    height: 32px;
-    font-size: 14px;
-  }
-`;
-
 const FooterActions = styled.div`
   display: flex;
   justify-content: flex-end;
   gap: 12px;
   padding-top: 6px;
-
-  .ant-btn {
-    height: 32px;
-    min-width: 86px;
-    padding: 0 16px;
-    font-size: 14px;
-  }
 `;
 
 export const CreateUserModal: React.FC<CreateUserModalProps> = ({
@@ -45,12 +26,9 @@ export const CreateUserModal: React.FC<CreateUserModalProps> = ({
   onClose,
 }) => {
   const [form] = Form.useForm<UserFormValues>();
-  const queryClient = useQueryClient();
 
-  const createUserMutation = useMutation({
-    mutationFn: userApi.createUser,
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: USERS_QUERY_KEY });
+  const createUserMutation = useCreateUserMutation({
+    onSuccess: () => {
       message.success("Пользователь создан");
       form.resetFields();
       onClose();
@@ -79,62 +57,29 @@ export const CreateUserModal: React.FC<CreateUserModalProps> = ({
   );
 
   return (
-    <Modal
-      centered
+    <FormModal<UserFormValues>
       title="Создание пользователя"
       open={open}
+      isPending={isPending}
+      form={form}
       onCancel={handleCancel}
-      footer={null}
-      destroyOnClose
-      maskClosable={!isPending}
+      onFinish={handleSubmit}
+      itemSpacing={16}
     >
-      <Spin spinning={isPending}>
-        <FormBlock>
-          <Form<UserFormValues>
-            form={form}
-            layout="vertical"
-            requiredMark={false}
-            onFinish={handleSubmit}
-            disabled={isPending}
-          >
-            <Form.Item
-              label="Имя"
-              name="name"
-              rules={[{ required: true, message: "Введите имя" }]}
-              validateTrigger="onSubmit"
-            >
-              <Input />
-            </Form.Item>
+      <UserFormFields />
 
-            <Form.Item
-              label="Ссылка на аватарку"
-              name="avatar"
-              rules={[
-                {
-                  required: true,
-                  message: "Введите ссылку на аватарку",
-                },
-              ]}
-              validateTrigger="onSubmit"
-            >
-              <Input />
-            </Form.Item>
-
-            <FooterActions>
-              <Button type="primary" htmlType="submit" loading={isPending}>
-                Создать
-              </Button>
-              <Button
-                type="primary"
-                onClick={handleCancel}
-                disabled={isPending}
-              >
-                Отмена
-              </Button>
-            </FooterActions>
-          </Form>
-        </FormBlock>
-      </Spin>
-    </Modal>
+      <FooterActions>
+        <PrimaryActionButton type="primary" htmlType="submit" loading={isPending}>
+          Создать
+        </PrimaryActionButton>
+        <PrimaryActionButton
+          type="primary"
+          onClick={handleCancel}
+          disabled={isPending}
+        >
+          Отмена
+        </PrimaryActionButton>
+      </FooterActions>
+    </FormModal>
   );
 };

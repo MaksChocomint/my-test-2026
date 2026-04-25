@@ -1,9 +1,10 @@
 import React, { useCallback } from "react";
-import { Button, Form, Input } from "antd";
+import { Form, Input } from "antd";
 import { useNavigate } from "react-router-dom";
 import styled from "styled-components";
 import { authStorage } from "@/shared/lib";
 import { APP_ROUTES } from "@/shared/routes";
+import { PrimaryButton } from "@/shared/ui";
 
 type LoginFormValues = {
   login: string;
@@ -18,7 +19,7 @@ const PageContainer = styled.main`
 `;
 
 const FormWrapper = styled.div`
-  width: 360px;
+  width: 382px;
   max-width: 100%;
 `;
 
@@ -33,38 +34,12 @@ const FormBlock = styled.div`
   .ant-form .ant-form-item {
     margin-bottom: 16px;
   }
-
-  .ant-form .ant-input {
-    height: 32px;
-    font-size: 14px;
-    line-height: 1.4;
-  }
-
-  .ant-form .ant-input-affix-wrapper {
-    height: 32px;
-    font-size: 14px;
-    display: flex;
-    align-items: center;
-    padding: 0 11px;
-  }
-
-  .ant-form .ant-input-affix-wrapper > input.ant-input {
-    height: auto;
-    padding: 0;
-    line-height: 1.4;
-  }
 `;
 
 const Actions = styled.div`
   display: flex;
   justify-content: flex-end;
   margin-top: 20px;
-
-  .ant-btn {
-    height: 32px;
-    font-size: 14px;
-    padding: 0 18px;
-  }
 `;
 
 export const LoginForm: React.FC = () => {
@@ -107,9 +82,9 @@ export const LoginForm: React.FC = () => {
             </Form.Item>
 
             <Actions>
-              <Button type="primary" htmlType="submit">
+              <PrimaryButton type="primary" htmlType="submit">
                 Войти
-              </Button>
+              </PrimaryButton>
             </Actions>
           </Form>
         </FormBlock>
